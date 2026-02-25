@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sushil 3D T-Shirt Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.cart {
+    font-size: 18px;
+}
+
+/* PRODUCT SECTION */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 60px 20px;
+    perspective: 1000px;
+}
+
+/* 3D CARD */
+.card {
+    width: 280px;
+    height: 420px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transform: translateZ(40px);
+}
+
+.card h3 {
+    margin: 10px 0;
+    transform: translateZ(30px);
+}
+
+.price {
+    font-size: 22px;
+    color: #00ffcc;
+    margin: 10px 0;
+    transform: translateZ(30px);
+}
+
+button {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    transform: translateZ(20px);
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(255,75,43,0.6);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    margin-top: 40px;
+}
+
+@media(max-width: 768px){
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧥 Sushil Premium Store</h1>
+    <div class="cart">🛒 Cart: <span id="cartCount">0</span></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <img src="https://via.placeholder.com/280x280" alt="Black Tshirt">
+        <h3>Black Classic T-Shirt</h3>
+        <div class="price">₹999</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/280x280" alt="White Tshirt">
+        <h3>White Premium T-Shirt</h3>
+        <div class="price">₹1199</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/280x280" alt="Blue Tshirt">
+        <h3>Blue Designer T-Shirt</h3>
+        <div class="price">₹1299</div>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Sushil 3D Fashion Store | All Rights Reserved
+</footer>
+
+<script>
+let count = 0;
+
+function addToCart(){
+    count++;
+    document.getElementById("cartCount").innerText = count;
+    alert("Item Added to Cart!");
+}
+</script>
+
+</body>
+</html>
